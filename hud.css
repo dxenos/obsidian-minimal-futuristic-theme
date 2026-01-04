@@ -1,0 +1,126 @@
+/* ========= Obsidian HUD (minimal + fast) ========= */
+:root {
+  /* Palette inspired by your image */
+  --hud-bg: #0b0c0f;
+  --hud-bg2: #0f1116;
+  --hud-panel: #11141b;
+
+  --hud-text: #d6d2b3;
+  --hud-muted: #9a967d;
+
+  --hud-accent: #b8b48a;     /* olive/sand */
+  --hud-accent-2: #8f8b66;
+
+  --hud-line: rgba(184, 180, 138, 0.18);
+  --hud-line-strong: rgba(184, 180, 138, 0.30);
+
+  --hud-radius: 10px;
+}
+
+/* Global tokens Obsidian uses */
+
+.theme-dark {
+  --background-primary: rgba(11, 12, 15, 0.94);
+  --background-secondary: rgba(15, 17, 22, 0.92);
+  --background-secondary-alt: rgba(17, 20, 27, 0.92);
+
+  --text-normal: var(--hud-text);
+  --text-muted: var(--hud-muted);
+
+  --text-accent: var(--hud-accent);
+  --interactive-accent: var(--hud-accent);
+  --interactive-accent-hover: #c7c29a;
+
+  --divider-color: var(--hud-line);
+  --tab-outline-color: var(--hud-line);
+
+  --code-background: rgba(184, 180, 138, 0.08);
+  --table-border-color: var(--hud-line);
+}
+
+/* Panels / “HUD frames” */
+.workspace-split.mod-vertical > .workspace-leaf,
+.workspace-split.mod-horizontal > .workspace-leaf {
+  border-radius: var(--hud-radius);
+  outline: 1px solid var(--hud-line);
+  background: linear-gradient(180deg, rgba(184,180,138,0.05), rgba(184,180,138,0.00));
+}
+
+/* Tabs + headers a bit more “instrument panel” */
+.workspace-tab-header-container {
+  border-bottom: 1px solid var(--hud-line);
+}
+.workspace-tab-header.is-active {
+  box-shadow: inset 0 -2px 0 0 var(--hud-line-strong);
+}
+
+/* Editor (CodeMirror 6) */
+.cm-s-obsidian .cm-gutters {
+  background: transparent;
+  border-right: 1px solid var(--hud-line);
+}
+.cm-s-obsidian .cm-line {
+  letter-spacing: 0.2px;
+}
+.cm-s-obsidian .cm-activeLine {
+  background: rgba(184, 180, 138, 0.06);
+}
+
+/* Headings: subtle, technical */
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4 {
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.markdown-rendered h1 { border-bottom: 1px solid var(--hud-line); padding-bottom: 0.35em; }
+
+/* Links */
+a, .cm-hmd-internal-link, .cm-link {
+  color: var(--hud-accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* Tables: thin gridlines */
+.markdown-rendered table {
+  border: 1px solid var(--hud-line);
+}
+.markdown-rendered th,
+.markdown-rendered td {
+  border: 1px solid var(--hud-line);
+}
+
+/* Callouts: framed */
+.callout {
+  border: 1px solid var(--hud-line);
+  border-radius: var(--hud-radius);
+  background: rgba(184, 180, 138, 0.05);
+}
+
+/* Scrollbar: subtle */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 180, 138, 0.20);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 180, 138, 0.30);
+}
+
+/* ========= Hover Popover Fix ========= */
+.hover-popover,
+.popover,
+.hover-popover .workspace-leaf-content,
+.popover .workspace-leaf-content {
+  background: var(--hud-panel) !important;
+  border: 1px solid var(--hud-line-strong);
+  border-radius: var(--hud-radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.hover-popover .markdown-preview-view,
+.popover .markdown-preview-view {
+  background: transparent;
+}

@@ -1,0 +1,156 @@
+/* HUD Wallpaper for Obsidian (main note/editor area) + subtle red glow
+   -------------------------------------------------------------------
+   ✅ Works with images stored INSIDE your vault.
+   ✅ No obsidian:// URLs (they’re for opening notes, not loading assets).
+
+   IMAGE LOCATION OPTIONS (pick one):
+
+   A) Recommended: put the image next to this snippet:
+      <vault>/.obsidian/snippets/hud-wallpaper.jpg
+      -> use: url("hud-wallpaper.jpg")
+
+   B) If your image is in: <vault>/Files/hud-wallpaper.jpg
+      and this snippet is in: <vault>/.obsidian/snippets/hud-wallpaper.css
+      -> use: url("../../Files/hud-wallpaper.jpg")
+*/
+
+:root{
+  /* CHANGE THIS if needed (Option A or B above) 
+  --hud-wallpaper: url("../../Files/hud-wallpaper.jpg"); */
+
+  /* Tuning */
+  --hud-red-glow-opacity: 0.05;  /* 0.00–0.90 */
+  --hud-vignette-opacity: 0.0;  /* 0.00–0.90 */
+  --hud-grain-opacity: 0.01;     /* 0.00–0.20 */
+}
+
+/* ------------------------------------------------------------
+   Apply ONLY to the main markdown note area (source + reading)
+------------------------------------------------------------ */
+
+/* Make the note area a “stack” so we can put wallpaper behind it */
+.workspace-leaf-content[data-type="markdown"] .view-content{
+  position: relative;
+  background: transparent !important;
+  isolation: isolate; /* keeps blend modes contained */
+}
+
+/* Wallpaper image */
+.workspace-leaf-content[data-type="markdown"] .view-content::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+
+  background-image: var(--hud-wallpaper);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  opacity: var(--hud-wallpaper-opacity);
+  filter: saturate(1.05) contrast(1.05);
+}
+
+/* Red glow + vignette + subtle scanline/grain */
+.workspace-leaf-content[data-type="markdown"] .view-content::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+
+  background:
+    radial-gradient(1200px 900px at 65% 35%,
+      rgba(255, 40, 40, var(--hud-red-glow-opacity)) 0%,
+      rgba(255, 40, 40, 0.00) 60%),
+    radial-gradient(1000px 800px at 35% 65%,
+      rgba(255, 40, 40, calc(var(--hud-red-glow-opacity) * 0.55)) 0%,
+      rgba(255, 40, 40, 0.00) 62%),
+    radial-gradient(120% 120% at 50% 50%,
+      rgba(0,0,0,0.00) 45%,
+      rgba(0,0,0,var(--hud-vignette-opacity)) 100%),
+    repeating-linear-gradient(0deg,
+      rgba(255,255,255, calc(var(--hud-grain-opacity) * 0.70)) 0px,
+      rgba(255,255,255, calc(var(--hud-grain-opacity) * 0.70)) 1px,
+      rgba(0,0,0,0.00) 2px,
+      rgba(0,0,0,0.00) 4px);
+
+  mix-blend-mode: screen; /* makes the red read as “glow” */
+}
+
+/* Make editor/reading panes transparent so the wallpaper shows through */
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view,
+.workspace-leaf-content[data-type="markdown"] .markdown-preview-view,
+.workspace-leaf-content[data-type="markdown"] .markdown-reading-view,
+.workspace-leaf-content[data-type="markdown"] .cm-editor,
+.workspace-leaf-content[data-type="markdown"] .cm-scroller,
+.workspace-leaf-content[data-type="markdown"] .cm-sizer,
+.workspace-leaf-content[data-type="markdown"] .cm-content,
+.workspace-leaf-content[data-type="markdown"] .markdown-rendered,
+.workspace-leaf-content[data-type="markdown"] .markdown-preview-sizer{
+  background: transparent !important;
+}
+
+/* Keep actual text/content above the overlays */
+.workspace-leaf-content[data-type="markdown"] .view-content > *{
+  position: relative;
+  z-index:2;
+}
+
+/* Optional: slightly darken the note area “card” for readability */
+.workspace-leaf-content[data-type="markdown"] .markdown-source-view,
+.workspace-leaf-content[data-type="markdown"] .markdown-preview-view{
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+/* ============================================================
+   MATCH CHROME (tabs + breadcrumb) TO LEFT PANEL (sidebar)
+   - Uses Minimal’s own background variables
+   - No pseudo-element “stems”
+   ============================================================ */
+
+.theme-dark{
+  --hud-chrome-bg: var(--background-secondary);
+  --hud-chrome-bg-alt: var(--background-secondary-alt);
+  --hud-chrome-border: rgba(255,255,255,0.06);
+}
+
+/* Breadcrumb / note header bar */
+.theme-dark .workspace-leaf-content .view-header{
+  background: var(--hud-chrome-bg) !important;
+  border-bottom: 1px solid var(--hud-chrome-border) !important;
+  box-shadow: none !important;
+}
+
+/* Tab strip background (the bar tabs sit on) */
+.theme-dark .workspace-tab-header-container,
+.theme-dark .workspace-tab-header-container-inner{
+  background: var(--hud-chrome-bg) !important;
+  border-bottom: 1px solid var(--hud-chrome-border) !important;
+  box-shadow: none !important;
+}
+
+/* Inactive tabs: don’t paint extra dark blocks */
+.theme-dark .workspace-tab-header,
+.theme-dark .workspace-tab-header .workspace-tab-header-inner{
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Active tab: slightly “raised” but same family as sidebar */
+.theme-dark .workspace-tab-header.is-active,
+.theme-dark .workspace-tab-header[aria-selected="true"]{
+  background: var(--hud-chrome-bg-alt) !important;
+  border: 1px solid var(--hud-chrome-border) !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Remove tab decoration shapes that can look like bugs/stems */
+.theme-dark .workspace-tab-header::before,
+.theme-dark .workspace-tab-header::after,
+.theme-dark .workspace-tab-header.is-active::before,
+.theme-dark .workspace-tab-header.is-active::after{
+  display: none !important;
+}
